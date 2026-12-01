@@ -62,6 +62,7 @@ LAYOUT = """<!doctype html>
   <nav aria-label="Todas las secciones">{nav_pie}</nav>
   <p><b>Dineros</b> traduce las finanzas públicas de México a lenguaje claro. Es un proyecto ciudadano independiente: no es un sitio del gobierno.</p>
   <p>Todas las cifras vienen de fuentes oficiales (SHCP, SAT, DOF, CONAPO) y cada una se puede verificar en <a href="/fuentes/">Fuentes</a>. Montos en pesos corrientes, sin ajustar por inflación. Código abierto en <a href="https://github.com/danybgoode/dineros">GitHub</a>.</p>
+  <p>Hecho por <a href="https://despachobonsai.com/work/dineros?utm_source=dineros&amp;utm_medium=referral&amp;utm_campaign=built-by">Despacho Bonsai</a>.</p>
 </div></footer>
 <script src="/assets/app.js?v={v}" defer></script>
 </body>
