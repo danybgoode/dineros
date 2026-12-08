@@ -1,0 +1,13 @@
+{
+  "project": {
+    "mode": "existing",
+    "startPoint": "building"
+  },
+  "board": {
+    "sink": "notion"
+  },
+  "artifacts": {
+    "hub": "~/dobby/artifacts",
+    "project": "dineros"
+  }
+}
