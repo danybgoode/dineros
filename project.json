@@ -1,0 +1,32 @@
+{
+  "schema": "gf-project/1",
+  "id": "dineros",
+  "name": "Dineros",
+  "summary": "",
+  "folder": "dineros",
+  "tenant": null,
+  "recipe": null,
+  "urls": {
+    "public": [
+      {
+        "label": "Site",
+        "url": "https://dineros.despachobonsai.com"
+      }
+    ],
+    "admin": []
+  },
+  "repos": [
+    {
+      "repo": "danybgoode/dineros",
+      "role": "app",
+      "url": "https://github.com/danybgoode/dineros"
+    }
+  ],
+  "contacts": [],
+  "env": [
+    {
+      "where": "Cloudflare",
+      "note": "wrangler secrets"
+    }
+  ]
+}
