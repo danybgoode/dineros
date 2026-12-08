@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dineros · Producto</title>
+<!-- Maqueta navegable del producto completo con los datos reales del sitio (site/data → datos.js, efos.js).
+     Lo marcado «ilustrativo» es de maqueta. Sistema: index.html. Canon: docs/DISENO.md, VOZ.md, UX.md -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wdth,wght@75..112,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="sello.css">
+<style>
+/* ---------- navegación ---------- */
+nav.menu{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav.menu a{display:flex;align-items:center;gap:5px;font-size:.8rem;font-weight:600;text-decoration:none;padding:7px 7px;white-space:nowrap;border:2px solid transparent}
+nav.menu a:hover{border-color:var(--tinta)}
+nav.menu a[aria-current]{background:var(--tinta);color:var(--papel)}
+nav.abajo{display:none}
+@media (max-width:1240px){nav.menu{display:none}.top .wrap{justify-content:space-between}
+  nav.abajo{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--papel);border-top:2px solid var(--tinta)}
+  nav.abajo a{display:grid;justify-items:center;gap:2px;padding:8px 2px 10px;font-size:.66rem;font-weight:700;text-decoration:none}
+  nav.abajo a .ic{font-size:1.5rem} nav.abajo a[aria-current]{background:var(--lima);color:#121210}
+  body{padding-bottom:70px}}
+.mas-menu{position:fixed;inset:auto 0 70px 0;z-index:59;background:var(--papel);border-top:2px solid var(--tinta);padding:12px 16px;display:none;gap:8px}
+.mas-menu.abierto{display:grid}
+
+/* ---------- páginas ---------- */
+main{min-height:80vh}
+.pg{animation:entra .32s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.pg{animation:none}}
+.abre{padding:clamp(28px,5vw,64px) 0 clamp(36px,5vw,56px);border-bottom:2px solid var(--tinta);position:relative;overflow:hidden}
+.abre .g{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(20px,4vw,48px);align-items:end}
+@media (max-width:900px){.abre .g{grid-template-columns:1fr}}
+.abre .kick{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.abre .kick b{font-family:var(--m);font-size:.72rem;background:#121210;color:var(--lima);padding:4px 8px}
+.abre h1{font-size:clamp(2.8rem,7.4vw,6.4rem)}
+.heroN{padding:16px 20px;display:grid;gap:6px}
+.heroN b{font-size:clamp(3rem,8vw,5.6rem)}
+.pocas{display:grid;gap:10px;margin-top:22px;max-width:62ch}
+.pocas li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;font-size:1.05rem}
+.pocas li span:first-child{background:#121210;color:var(--lima);font-family:var(--f);font-variation-settings:"wdth" 62;font-weight:900;font-size:1.3rem;height:40px;display:grid;place-items:center}
+.pocas{list-style:none;padding:0}
+.sec{padding:clamp(48px,7vw,88px) 0;border-bottom:1.5px dashed var(--regla)}
+.sec-h{display:grid;gap:10px;margin-bottom:26px;max-width:860px}
+.sec-h h2{font-size:clamp(1.8rem,4vw,2.9rem);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.sec-h p{font-size:1.08rem;color:var(--tinta-2)}
+.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
+.g2>*{min-width:0}
+@media (max-width:900px){.g2{grid-template-columns:1fr}}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.rb{justify-self:start;display:inline-flex;align-items:center;gap:5px;font-family:var(--m);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--tinta);background:var(--hoja);padding:3px 7px;cursor:pointer;vertical-align:middle;color:var(--tinta)}
+.rb:hover{background:var(--lima);color:#121210}
+.rb .ic{font-size:.9rem}
+.siguiente{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px;text-decoration:none;margin:48px 0 0}
+.siguiente b{font-size:clamp(1.6rem,4vw,2.6rem)}
+
+/* ---------- inicio ---------- */
+.dia{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 0;border-bottom:2px solid var(--tinta)}
+.casos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.caso{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;text-align:left;border:2px solid var(--tinta);background:var(--hoja);padding:18px;cursor:pointer;box-shadow:var(--sombra);text-decoration:none;transition:transform .08s,box-shadow .08s;min-height:96px}
+.caso:hover{background:var(--lima);color:#121210}
+.caso:active{transform:translate(4px,4px);box-shadow:none}
+.caso b{font-size:1.15rem;line-height:1.2}
+.caso small{grid-column:2;color:var(--gris);font-size:.88rem}
+.caso:hover small{color:#121210}
+.historia{display:grid;grid-template-columns:1.2fr 1fr;border:2px solid var(--tinta);text-decoration:none;box-shadow:var(--sombra)}
+@media (max-width:900px){.historia{grid-template-columns:1fr}}
+.historia>div{padding:clamp(20px,3vw,36px);display:grid;gap:14px;align-content:start}
+.historia .neg{background:#121210;color:#ECE8DE}
+.buscar{display:flex;border:2px solid var(--tinta);background:var(--hoja);max-width:640px}
+.buscar input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:1.05rem;padding:14px;color:var(--tinta)}
+.buscar button{border:0;border-left:2px solid var(--tinta);background:var(--lima);color:#121210;padding:0 18px;font-size:1.3rem;cursor:pointer}
+
+/* ---------- gráficas ---------- */
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:380px}
+.waffle i{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--tinta);transition:transform .15s}
+.waffle i.hl{transform:scale(1.18);outline:2px solid var(--tinta);outline-offset:1px}
+.leyenda-w{display:grid;gap:6px}
+.leyenda-w button{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;text-align:left;background:none;border:0;border-bottom:1.5px dashed var(--regla);padding:7px 2px;cursor:pointer;font-size:.95rem}
+.leyenda-w button:hover{background:var(--hoja)}
+.leyenda-w i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--tinta)}
+.leyenda-w b{font-family:var(--m);font-size:.8rem}
+svg.ch{width:100%;height:auto;display:block;overflow:visible}
+svg.ch text{font-family:var(--m);font-size:11px;fill:var(--gris)}
+svg.ch .eje{stroke:var(--regla);stroke-width:1}
+.zoom-stage{position:relative;aspect-ratio:100/58;background:var(--papel);border:2px solid var(--tinta);overflow:hidden}
+@media (max-width:700px){.zoom-stage{aspect-ratio:auto;height:560px}}
+.capa{position:absolute;inset:0;overflow:auto}
+.zoom-stage.tunel>.capa{animation:tunel .42s cubic-bezier(.7,0,.2,1)}
+@keyframes tunel{0%{transform:none;filter:none}45%{transform:scale(2.6) rotate(9deg);filter:url(#aberracion) blur(3px);opacity:.25}55%{transform:scale(.55) rotate(-6deg);filter:url(#aberracion) blur(3px);opacity:.25}100%{transform:none;filter:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.zoom-stage.tunel>.capa{animation:fundido .12s}@keyframes fundido{from{opacity:0}}}
+.tm{position:absolute;inset:0}
+.tm button{position:absolute;border:1.5px solid var(--tinta);margin:0;padding:8px;text-align:left;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background-color:var(--hoja)}
+.tm button.medio-tono{background-color:var(--hoja)}
+.tm button.up{background-color:color-mix(in srgb,var(--chile) 24%,var(--hoja))}
+.tm button.dn{background-color:color-mix(in srgb,var(--anil) 16%,var(--hoja))}
+.tm button:hover{background-color:var(--lima);color:#121210;z-index:2}
+.tm b{font-family:var(--f);font-variation-settings:"wdth" 75;font-weight:800;font-size:clamp(.62rem,1.15vw,.95rem);text-transform:uppercase;line-height:1.05;word-spacing:.1em}
+.tm span{font-family:var(--m);font-size:clamp(.55rem,.85vw,.7rem)}
+.tm em{font-style:normal;font-weight:700}
+.tm .up em{color:var(--chile-t)}.tm .dn em{color:var(--anil-t)}
+.migas{font-family:var(--m);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:10px}
+.migas button{background:none;border:0;cursor:pointer;padding:4px 6px;text-transform:inherit;letter-spacing:inherit;font-family:inherit;font-size:inherit}
+.migas button:hover{background:var(--lima);color:#121210}
+.migas button[aria-current]{background:var(--tinta);color:var(--papel)}
+.mosaico{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:620px}
+.mosaico button{aspect-ratio:1;border:1.5px solid var(--tinta);font-family:var(--m);font-size:clamp(.48rem,1.25vw,.66rem);font-weight:700;cursor:pointer;padding:0;color:#121210}
+.mosaico button:hover,.mosaico button[aria-pressed="true"]{outline:3px solid var(--tinta);outline-offset:1px}
+.mancuerna{position:relative;height:44px}
+.mancuerna .l{position:absolute;top:20px;height:4px;background:var(--tinta)}
+.mancuerna .a,.mancuerna .e{position:absolute;top:12px;width:20px;height:20px;border-radius:50%;margin-left:-10px}
+.mancuerna .a{border:3px solid var(--tinta);background:var(--hoja)}
+.mancuerna .e.up{background:var(--chile)}.mancuerna .e.dn{background:var(--anil)}
+.desv{display:grid;gap:0}
+.desv>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4px 20px;align-items:center;padding:14px 0;border-bottom:1.5px dashed var(--regla)}
+@media (max-width:700px){.desv>div{grid-template-columns:1fr}}
+.desv b{font-size:1rem}
+.medidor{display:grid;gap:5px}
+.medidor .barra{position:relative;height:18px;border:2px solid var(--tinta);background:var(--hoja)}
+.medidor .barra i{position:absolute;left:0;top:0;bottom:0;background:var(--tinta)}
+.medidor .barra u{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--chile)}
+.medidor .barra s{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--gris)}
+.barras-h{display:grid;gap:8px}
+.barras-h>div{display:grid;grid-template-columns:minmax(120px,240px) 1fr 70px;gap:10px;align-items:center;font-size:.92rem}
+.barras-h .t{height:22px;background:var(--hoja-2);position:relative}
+.barras-h .t i{position:absolute;left:0;top:0;bottom:0}
+@media (max-width:600px){.barras-h>div{grid-template-columns:1fr 60px}.barras-h .t{grid-column:1/-1;grid-row:2}}
+.cadena{display:grid;gap:0;counter-reset:es}
+.eslabon{display:grid;grid-template-columns:72px 1fr minmax(0,240px);gap:18px;align-items:center;padding:22px 0;border-bottom:2px solid var(--tinta);position:relative}
+.eslabon::before{counter-increment:es;content:counter(es,decimal-leading-zero);font-family:var(--f);font-variation-settings:"wdth" 62;font-weight:900;font-size:2.4rem;background:#121210;color:var(--lima);height:72px;display:grid;place-items:center}
+.eslabon .flecha{position:absolute;left:28px;bottom:-15px;z-index:2;background:var(--papel);font-size:1.4rem;line-height:1}
+.eslabon h3{font-size:1.35rem;font-weight:800;letter-spacing:-.01em}
+.eslabon .dato{font-family:var(--f);font-variation-settings:"wdth" 62;font-weight:900;font-size:2.2rem;line-height:1}
+@media (max-width:760px){.eslabon{grid-template-columns:56px 1fr}.eslabon::before{height:56px;font-size:1.8rem}.eslabon>.der{grid-column:1/-1}}
+.caras{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--tinta)}
+@media (max-width:800px){.caras{grid-template-columns:1fr}}
+.caras>div{padding:clamp(20px,3vw,34px);display:grid;gap:12px;align-content:start}
+.caras>div+div{border-left:2px solid var(--tinta);background:#121210;color:#ECE8DE}
+@media (max-width:800px){.caras>div+div{border-left:0;border-top:2px solid var(--tinta)}}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;counter-reset:p}
+.pasos>div{border:2px solid var(--tinta);background:var(--hoja);padding:18px;display:grid;gap:10px;align-content:start;position:relative}
+.pasos>div::before{counter-increment:p;content:counter(p,decimal-leading-zero);position:absolute;right:12px;top:8px;font-family:var(--f);font-variation-settings:"wdth" 62;font-weight:900;font-size:2rem;color:var(--regla)}
+.res{display:grid;gap:0;border:2px solid var(--tinta);background:var(--hoja);max-height:520px;overflow:auto}
+.res>div{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;padding:12px 16px;border-bottom:1.5px dashed var(--regla)}
+.res .lbl{grid-column:1}
+.vacio{padding:24px;color:var(--gris)}
+
+/* ---------- lugar / obras ---------- */
+.obra{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1.5px dashed var(--regla)}
+.sat{aspect-ratio:4/3;position:relative;border:2px solid var(--tinta);overflow:hidden;background:#5d6b4a}
+.sat .calle{position:absolute;left:0;right:0;top:44%;height:14%;background:#8a7d66}
+.sat .casa{position:absolute;background:#b9ad97;border:1px solid #6d6555}
+.sat span{position:absolute;left:6px;bottom:6px;background:#121210;color:#ECE8DE;font-family:var(--m);font-size:.6rem;padding:2px 6px}
+
+/* ---------- teléfono ---------- */
+.tel{width:min(380px,100%);margin:0 auto;border:10px solid var(--tinta);border-radius:42px;background:var(--hoja);overflow:hidden;box-shadow:10px 10px 0 var(--lima)}
+.tel .scr{font-size:20px;line-height:1.5;padding:24px 20px 28px;display:grid;gap:16px}
+.tel h3{font-size:30px;line-height:1.1;font-weight:800}
+.tel .big{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:700;border:3px solid var(--tinta);background:var(--hoja);padding:14px 16px;min-height:62px;width:100%;text-align:left;cursor:pointer}
+.tel .big.prim{background:var(--lima);color:#121210}
+.tel .fecha{background:#121210;color:#ECE8DE;padding:16px 18px;display:grid;gap:2px}
+.tel .fecha b{font-size:54px;color:var(--lima)}
+.tel .aviso{border:3px solid var(--chile);padding:12px 14px;font-size:17px;display:flex;gap:10px}
+
+/* ---------- cajón del recibo ---------- */
+.cajon{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:80;background:var(--papel) var(--fibra);background-size:300px;border-left:2px solid var(--tinta);transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:22px;display:grid;gap:16px;align-content:start}
+.cajon.abierto{transform:none}
+.velo{position:fixed;inset:0;z-index:79;background:rgb(0 0 0 / .35);display:none}
+.velo.abierto{display:block}
+footer{padding:40px 0 90px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#/inicio"><span id="logo"></span><b class="cartel bast">Dineros</b></a>
+  <nav class="menu" id="menu" aria-label="Secciones"></nav>
+  <div class="conm" role="group" aria-label="Cómo te lo contamos"><button data-modo="facil" aria-pressed="false"><i class="ph-bold ph-text-aa"></i>Fácil</button><button data-modo="completo" aria-pressed="true">Completo</button></div>
+  <div class="conm" role="group" aria-label="Tema"><button data-tema="light" aria-pressed="false" aria-label="Claro"><i class="ph-bold ph-sun"></i></button><button data-tema="dark" aria-pressed="false" aria-label="Oscuro"><i class="ph-bold ph-moon"></i></button></div>
+</div></header>
+<main id="app"></main>
+<nav class="abajo" id="abajo" aria-label="Secciones"></nav>
+<div class="mas-menu" id="masMenu"></div>
+<div class="velo" id="velo"></div>
+<aside class="cajon" id="cajon" aria-label="Recibo" aria-hidden="true"></aside>
+<footer class="wrap"><div class="regla" style="margin-bottom:14px"></div><p class="lbl">Maqueta local de Dineros · datos reales de site/data (Cuenta Pública 2025, avance 2026, PPEF 2027, SAT) · lo marcado «ilustrativo» o «por conectar» es de maqueta · <a href="index.html">Sistema Sello</a></p></footer>
+
+<script src="datos.js"></script>
+<script src="efos.js"></script>
+<script src="sello.js"></script>
+<script>
+(function(){
+const S=window.SELLO,{$,$$,ic,mm,porPersona,pct,llano,queEs,PROG,sello,dymo,milpa,store}=S;
+const D=window.D, EF=window.EFOS;
+$('#logo').innerHTML=S.logo(); S.modos();
+
+/* ---------- cifras base (reales) ---------- */
+const sum=a=>a.reduce((s,x)=>s+x,0);
+const ING=sum(D.ingresos.composicion.ingresos.map(x=>x.v)), GAS=sum(D.ingresos.composicion.gasto.map(x=>x.v)), DEF=GAS-ING;
+const gc=k=>D.ingresos.composicion.gasto.find(x=>x.k.startsWith(k))||{v:0,pct:0};
+const INTERESES=gc('Intereses').v, INVERSION=gc('Inversión').v, PENS=gc('Pensiones').pct, INTP=gc('Intereses').pct;
+const sat=D.sat, cruce=sat.efos_det.cruce;
+const med=D.gasto.programas_subejercicio.find(p=>p.clave==='47-U013');
+const fonden=D.gasto.programas_subejercicio.find(p=>p.clave==='23-N001');
+const cmpI=k=>D.ingresos.comparacion.find(c=>c.clave===k);
+const fmtN=n=>Math.round(n).toLocaleString('es-MX');
+const millones=v=>`$${fmtN(v*1000)} millones`;
+
+/* ---------- recibos ---------- */
+const FU={};(D.fuentes.fuentes||D.fuentes).forEach(f=>FU[f.id]=f);
+const rb=(id,cifra,que,como='')=>`<button class="rb" data-recibo="${id}" data-cifra="${cifra}" data-que="${que}" data-como="${como}">${ic('receipt')}Recibo</button>`;
+function abrirRecibo(b){const f=FU[b.dataset.recibo]||{};const d=(f.descargado||'').slice(0,10);
+  $('#cajon').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">De dónde sale esta cifra</span><button class="btn" id="cerrar" style="min-height:40px;padding:6px 10px" aria-label="Cerrar">${ic('x')}</button></div>
+  <div style="display:flex;justify-content:center">${sello('timbre','v',{w:150,golpe:true})}</div>
+  <div class="recibo"><b>RECIBO · DINEROS</b><hr>
+   <div class="row"><span>Cifra</span><span>${b.dataset.cifra}</span></div><div class="row"><span>Qué es</span><span style="text-align:right">${b.dataset.que}</span></div><hr>
+   <div class="row"><span>Fuente</span><span style="text-align:right">${f.nombre||'—'}</span></div><div class="row"><span>Quién la publica</span><span>${f.responsable||'—'}</span></div>
+   <div class="row"><span>La descargamos</span><span>${d}</span></div><div class="row"><span>Huella del archivo</span><span>${(f.sha256||'').slice(0,10)}…</span></div><hr>
+   ${b.dataset.como?`<p style="max-width:none">Cómo se calculó: ${b.dataset.como}</p><hr>`:''}
+   <div class="row"><span>Archivo original</span><span><a href="${f.url||'#'}" target="_blank" rel="noopener">abrir ↗</a></span></div></div>
+  <p style="font-size:.9rem">La «huella del archivo» (SHA-256) sirve para comprobar que el archivo es el mismo que descargamos: si alguien lo cambia, la huella cambia.</p>
+  <button class="btn">${ic('share-fat')}Compartir este recibo</button>`;
+  $('#cajon').classList.add('abierto');$('#velo').classList.add('abierto');$('#cajon').setAttribute('aria-hidden','false');$('#cerrar').focus();$('#cerrar').onclick=cerrarRecibo}
+function cerrarRecibo(){$('#cajon').classList.remove('abierto');$('#velo').classList.remove('abierto');$('#cajon').setAttribute('aria-hidden','true')}
+$('#velo').onclick=cerrarRecibo; document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarRecibo()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-recibo]');if(b){e.preventDefault();abrirRecibo(b)}});
+
+/* ---------- piezas ---------- */
+const abre=o=>`<section class="abre grano"><div class="wrap"><div class="g">
+ <div><div class="kick"><b>${o.n}</b><span class="lbl">${o.kick}</span></div><h1 class="cartel bast tinta">${o.t}</h1>
+  <ul class="pocas">${o.frases.map((f,i)=>`<li class="${i>1?'solo-completo':''}"><span>${i+1}</span><p>${f}</p></li>`).join('')}</ul></div>
+ <div style="display:grid;gap:16px;justify-items:start">${o.sello?`<div>${sello(o.sello[0],o.sello[1],{w:o.sello[2]||210})}</div>`:''}
+  <div class="heroN bloque-lima"><span class="lbl" style="color:#121210">${o.hl}</span><b class="cartel">${o.hn}</b>${o.hs?`<span style="font-size:.95rem">${o.hs}</span>`:''}</div>${o.rb||''}</div>
+</div></div></section>`;
+const secH=(t,p,tag='')=>`<div class="sec-h"><h2>${t} ${tag}</h2>${p?`<p>${p}</p>`:''}</div>`;
+const esComo=t=>`<div class="es-como"><b>Es como…</b>${t}</div>`;
+const ojo=t=>`<div class="ojo">${ic('eye')}<p>${t}</p></div>`;
+const accion=(i,t,s,h)=>`<a class="accion" href="${h||'#'}">${ic(i)}<b>${t}</b><small>${s}</small><span class="fl ph-bold ph-arrow-right"></span></a>`;
+const sig=(h,t,s)=>`<a class="siguiente btn prim corte" href="${h}"><span class="mc a"></span><span class="mc b"></span><span class="mc c"></span><span class="mc d"></span><span><span class="lbl" style="color:#121210">${s}</span><br><b class="cartel bast">${t}</b></span><i class="ph-bold ph-arrow-right" style="font-size:2.2rem"></i></a>`;
+const TAG={real:'<span class="tag real">dato real</span>',ilus:'<span class="tag ilus">ilustrativo</span>',con:'<span class="tag conectar">por conectar</span>'};
+const CAT=['var(--tinta)','var(--lima)','var(--anil)','var(--chile)','var(--jade)','var(--rosa)','var(--hoja-2)'];
+
+/* ---------- estados (mosaico) ---------- */
+const nk=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ de zaragoza| de ocampo| de ignacio de la llave/g,'').replace(/^estado de /,'').trim();
+const POS={'baja california':[0,0],'sonora':[0,1],'chihuahua':[0,2],'coahuila':[0,3],'nuevo leon':[0,4],'baja california sur':[1,0],'sinaloa':[1,1],'durango':[1,2],'zacatecas':[1,3],'tamaulipas':[1,4],'nayarit':[2,1],'aguascalientes':[2,2],'san luis potosi':[2,3],'jalisco':[3,1],'guanajuato':[3,2],'queretaro':[3,3],'hidalgo':[3,4],'colima':[4,1],'michoacan':[4,2],'mexico':[4,3],'ciudad de mexico':[4,4],'tlaxcala':[4,5],'veracruz':[4,6],'yucatan':[4,8],'guerrero':[5,2],'morelos':[5,3],'puebla':[5,4],'tabasco':[5,6],'campeche':[5,7],'quintana roo':[5,8],'oaxaca':[6,4],'chiapas':[6,5]};
+const AB={'baja california':'BC','sonora':'SON','chihuahua':'CHH','coahuila':'COA','nuevo leon':'NL','baja california sur':'BCS','sinaloa':'SIN','durango':'DGO','zacatecas':'ZAC','tamaulipas':'TAM','nayarit':'NAY','aguascalientes':'AGS','san luis potosi':'SLP','jalisco':'JAL','guanajuato':'GTO','queretaro':'QRO','hidalgo':'HGO','colima':'COL','michoacan':'MICH','mexico':'MEX','ciudad de mexico':'CDMX','tlaxcala':'TLAX','veracruz':'VER','yucatan':'YUC','guerrero':'GRO','morelos':'MOR','puebla':'PUE','tabasco':'TAB','campeche':'CAM','quintana roo':'QROO','oaxaca':'OAX','chiapas':'CHIS'};
+function mosaico(el,vals,onClick,colorFn){el.innerHTML='';const grid=Array.from({length:7},()=>Array(9).fill(null));vals.forEach(v=>{const p=POS[v.k];if(p)grid[p[0]][p[1]]=v});
+  grid.flat().forEach(v=>{if(!v){el.appendChild(document.createElement('span'));return}const b=document.createElement('button');b.textContent=AB[v.k];b.style.background=colorFn(v);if(v.osc)b.style.color='#ECE8DE';b.setAttribute('aria-label',v.label||v.k);b.onclick=()=>{$$('button',el).forEach(x=>x.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed','true');onClick(v)};el.appendChild(b)})}
+const seq=t=>t<.5?`color-mix(in srgb,var(--lima) ${t*200}%,var(--hoja-2))`:`color-mix(in srgb,var(--tinta) ${(t-.5)*170}%,var(--lima))`;
+
+/* ================= PÁGINAS ================= */
+const P={};
+
+/* ---------- INICIO ---------- */
+P.inicio={t:'Inicio',i:'house',html:()=>`
+<div class="wrap"><div class="dia"><span class="lbl">Sábado 22 de noviembre de 2026</span><button class="chip" id="miLugar">${ic('map-pin')}<span>${store.get('dn-lugar')||'Elegir mi lugar'}</span></button><span class="lbl" style="margin-left:auto">Datos de Hacienda y del SAT · actualizados al ${D.ingresos.ultimo_mes.toLowerCase()}</span></div></div>
+<section class="abre grano"><div class="wrap"><div class="g">
+ <div><div class="kick"><b>HOY</b><span class="lbl">Lo más importante del dinero público, en una frase</span></div>
+  <h1 class="cartel bast tinta">En 2025 se gastó ${mm(DEF).replace(' billones','<br>billones')} más de lo que entró</h1>
+  <p class="lede" style="margin-top:18px">Ese faltante se pidió prestado. Son <b>${porPersona(DEF)} por cada persona en México</b>, y se pagan después, con intereses. ${rb('ingreso_gasto_finan',mm(DEF),'Gasto menos ingresos del sector público, 2025','Gasto total menos ingresos totales del sector público federal en 2025, de las estadísticas oportunas de Hacienda.')}</p></div>
+ <div style="display:grid;gap:14px;justify-items:center">${sello('fechador','v',{w:250})}<p class="lbl" style="text-align:center">Verificado con la Cuenta Pública y las estadísticas de Hacienda</p></div>
+</div></div></section>
+<section class="sec"><div class="wrap">
+ ${secH('Empieza por tu caso','Elige lo que más se parece a lo que te pasa. Te llevamos directo a lo que te sirve.')}
+ <div class="casos">
+  <a class="caso" href="#/ventanilla"><span class="ic-caja lima">${ic('wallet')}</span><b>Recibo una pensión</b><small>Cuándo te pagan, cuánto y qué hacer si no llega</small><span class="ph-bold ph-arrow-right"></span></a>
+  <a class="caso" href="#/cobro"><span class="ic-caja">${ic('storefront')}</span><b>Tengo un negocio o trabajo por mi cuenta</b><small>Qué impuestos pagas y a dónde se van</small><span class="ph-bold ph-arrow-right"></span></a>
+  <a class="caso" href="#/lugar"><span class="ic-caja">${ic('map-pin')}</span><b>Quiero saber qué pasa en mi colonia</b><small>Cuánto llegó a tu estado y a tu municipio, y en qué se usó</small><span class="ph-bold ph-arrow-right"></span></a>
+  <a class="caso" href="#/ventanilla"><span class="ic-caja">${ic('megaphone-simple')}</span><b>Me llegó un mensaje o un rumor</b><small>Revisamos si es cierto en el Diario Oficial</small><span class="ph-bold ph-arrow-right"></span></a>
+  <a class="caso" href="#/factureros"><span class="ic-caja">${ic('buildings')}</span><b>Le compro o le vendo a una empresa</b><small>Revisa si está señalada por vender facturas falsas</small><span class="ph-bold ph-arrow-right"></span></a>
+  <a class="caso" href="#/dinero"><span class="ic-caja">${ic('coins')}</span><b>Quiero entender a dónde va mi dinero</b><small>De cada 100 pesos de impuestos, cuántos van a qué</small><span class="ph-bold ph-arrow-right"></span></a>
+ </div>
+</div></section>
+<section class="sec"><div class="wrap">
+ ${secH('La historia de esta semana')}
+ <a class="historia" href="#/factureros">
+  <div class="grano" style="background:var(--papel)"><span class="lbl">Facturas falsas · lectura de 4 minutos</span><b class="cartel bast tinta" style="font-size:clamp(2.4rem,5vw,4.2rem)">La factura sin venta y la venta sin factura</b><p>Por qué el negocio de las facturas falsas, la economía sin registro y las medicinas que faltan son parte de la misma historia.</p><span class="btn prim" style="justify-self:start">Leer la historia ${ic('arrow-right')}</span></div>
+  <div class="neg"><span class="lbl" style="color:var(--gris)">Lo que encontramos ${TAG.real}</span>
+   <div><b class="cartel" style="font-size:3.6rem;color:var(--lima)">${fmtN(sat.efos.Definitivo)}</b><p>vendedores de facturas falsas confirmados por el SAT</p></div>
+   <div><b class="cartel" style="font-size:3.6rem;color:var(--lima)">${millones(cruce.def_cancelado_millones/1000)}</b><p>en deudas de impuestos de esos mismos vendedores que el SAT dio por perdidas</p></div></div>
+ </a>
+</div></section>
+<section class="sec"><div class="wrap">
+ ${secH('Lo que pasa esta semana')}
+ <div class="g3">
+  <div class="card"><span class="lbl">${ic('hand-coins')} Lo que se lleva cobrado</span><b class="cartel" style="font-size:3.4rem">${cmpI('presupuestarios').avance_2026_pct}%</b><p>de lo que se planeó cobrar en 2026. El año pasado, a estas alturas, iba en ${cmpI('presupuestarios').avance_2025_mismo_periodo_pct}%. <b>Va más lento.</b></p>${rb('ingreso_gasto_finan',cmpI('presupuestarios').avance_2026_pct+'%','Ingresos cobrados a septiembre contra lo planeado en la Ley de Ingresos 2026')}</div>
+  <div class="card"><span class="lbl">${ic('calendar-dots')} El presupuesto que viene</span><b class="cartel" style="font-size:3.4rem">${mm(D.ppef.total_2027)}</b><p>quiere gastar el gobierno en 2027: <b>${pct((D.ppef.total_2027/D.ppef.total_2026-1)*100)}</b> más que este año.</p><a class="btn" href="#/viene" style="justify-self:start">Qué cambia ${ic('arrow-right')}</a></div>
+  <div class="card"><span class="lbl">${ic('wallet')} Pensión del Bienestar ${TAG.ilus}</span><b class="cartel" style="font-size:3.4rem">2 al 27 ene</b><p>son los depósitos del próximo bimestre, según la letra de tu apellido.</p><a class="btn" href="#/ventanilla" style="justify-self:start">Ver mi fecha ${ic('arrow-right')}</a></div>
+ </div>
+ <div style="margin-top:36px;display:grid;gap:8px"><label class="lbl" for="buscar">¿Ya sabes lo que buscas?</label>
+  <form class="buscar" id="fBuscar"><input id="buscar" placeholder="Una palabra: pensión, Ecatepec, medicinas"><button aria-label="Buscar">${ic('magnifying-glass')}</button></form>
+  <p class="lbl">También sirve la clave del SAT de una empresa (RFC) o el nombre de tu estado</p></div>
+</div></section>`,
+after(){$('#fBuscar').onsubmit=e=>{e.preventDefault();const q=nk($('#buscar').value);
+  if(/^[a-zñ&]{3,4}\d{6}/i.test($('#buscar').value.trim())){store.set('dn-q69',$('#buscar').value.trim());location.hash='#/factureros';return}
+  if(POS[q]){store.set('dn-lugar',$('#buscar').value);location.hash='#/lugar';return}
+  const R=[[/pensi|jubil|bienestar|adulto/,'ventanilla'],[/medic|salud|hospital|imss/,'dinero'],[/factur|sat|empresa|rfc/,'factureros'],[/impuest|iva|isr|cobr/,'cobro'],[/ecatepec|municip|coloni|calle|obra/,'lugar'],[/rumor|cierto|decreto|dof/,'ventanilla'],[/2027|presupuesto/,'viene']];
+  const r=R.find(([re])=>re.test(q));location.hash='#/'+(r?r[1]:'palabras')};
+ $('#miLugar').onclick=()=>location.hash='#/lugar'}};
+
+/* ---------- EL DINERO ---------- */
+const NG={'Sueldos del sector público':'Sueldos de quienes trabajan para el gobierno','Operación (materiales, servicios)':'Luz, rentas, papelería y otros gastos de oficina','Pensiones y jubilaciones':'Pensiones','Subsidios y programas sociales':'Programas sociales y apoyos','Inversión (obras y capital)':'Obras: carreteras, hospitales, presas','Intereses de la deuda':'Intereses de la deuda'};
+const ng=k=>NG[k]||(/^Participaciones/.test(k)?'Dinero para estados y municipios':k.replace(/\(.*\)/,'').trim());
+P.dinero={t:'El dinero',i:'coins',html:()=>{const G=[...D.ingresos.composicion.gasto].sort((a,b)=>b.v-a.v);
+ const top=G.slice(0,6),otros={k:'Otros',v:sum(G.slice(6).map(x=>x.v)),pct:sum(G.slice(6).map(x=>x.pct))};const W=[...top,otros];
+ return abre({n:'01',kick:'El dinero · lo que se gastó en 2025',t:'¿A dónde se fue el dinero?',frases:[
+  `De cada 100 pesos que gastó el gobierno, <b>${Math.round(PENS+INTP)} se fueron a pensiones e intereses</b>. Ese dinero ya estaba comprometido antes de empezar el año.`,
+  `Se pagó más en <b>intereses de la deuda</b> (${mm(INTERESES)}) que en <b>obras</b> (${mm(INVERSION)}).`,
+  `La Secretaría de Energía gastó <b>casi tres veces</b> lo que aprobaron los diputados. El programa de medicinas gratis se quedó <b>${Math.round(-med.dif_pct)}% abajo</b>.`],
+  sello:['fechador','v',220],hl:'Gastado en 2025',hn:mm(GAS).replace(' billones',''),hs:'billones de pesos · '+porPersona(GAS)+' por persona',rb:rb('ingreso_gasto_finan',mm(GAS),'Gasto total del sector público federal, 2025')})+`
+<section class="sec"><div class="wrap">${secH('De cada 100 pesos que se gastaron','Cada punto es un peso de cada cien. Toca un color para ver qué incluye.',TAG.real)}
+ <div class="g2"><div class="waffle" id="waffle">${W.flatMap((c,ci)=>Array(Math.round(c.pct)).fill(ci)).slice(0,100).map(ci=>`<i data-c="${ci}" style="background:${CAT[ci]}"></i>`).join('')}</div>
+ <div style="display:grid;gap:14px"><div class="leyenda-w">${W.map((c,ci)=>`<button data-c="${ci}"><i style="background:${CAT[ci]}"></i><span>${ng(c.k)}</span><b>${Math.round(c.pct)}</b></button>`).join('')}</div>
+ ${esComo('una quincena de $10,000: $1,700 se van a la pensión de los abuelos y $1,400 a los intereses de la tarjeta antes de comprar nada más.')}</div></div>
+</div></section>
+<section class="sec"><div class="wrap">${secH('Tu parte: ¿a dónde fueron tus impuestos?','Escribe cuánto pagaste de impuestos este año: lo que te quitan de la nómina o el IVA de lo que compras. Si no sabes, prueba con $10,000.')}
+ <div class="g2"><div class="card"><label class="lbl" for="tuPeso">Pagué de impuestos</label><div class="buscar"><span style="padding:14px 0 14px 14px;font-weight:800">$</span><input id="tuPeso" inputmode="numeric" value="10000"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">${[1000,10000,50000].map(v=>`<button class="chip" data-v="${v}">$${fmtN(v)}</button>`).join('')}</div></div>
+  <div class="barras-h" id="tuParte"></div></div>
+ <div style="margin-top:18px">${ojo('Tus impuestos no van etiquetados. Todo entra a una sola caja, así que esto es el reparto promedio, no un recibo personal. Además, una parte del gasto se paga con deuda, no con impuestos.')}</div>
+</div></div></section>
+<section class="sec"><div class="wrap">${secH('Entra al dinero, capa por capa','Toca una oficina para entrar. El color dice si gastó más (naranja) o menos (azul) de lo que aprobaron los diputados. Prueba con «Dinero libre para estados» para bajar a tu estado.',TAG.real)}
+ <div class="solo-facil"><div class="g3" id="guiado"></div></div>
+ <div class="solo-completo"><div class="migas" id="migas"></div><div class="zoom-stage" id="stage"><div class="capa" id="capa"></div></div></div>
+</div></section>
+<section class="sec"><div class="wrap">${secH('Lo que se prometió y lo que se gastó','Los diputados aprueban un presupuesto. Durante el año, el gobierno lo mueve. Estos son los cambios más grandes de 2025.',TAG.real)}
+ <div class="g2"><div><h3 style="margin-bottom:8px">${ic('arrow-fat-up')} Los que más se pasaron</h3><div class="desv" id="sobre"></div></div>
+ <div><h3 style="margin-bottom:8px">${ic('arrow-fat-down')} Los que se quedaron cortos</h3><div class="desv" id="sub"></div></div></div>
+ <div style="margin-top:18px">${ojo('Gastar más o menos de lo aprobado no es ilegal por sí mismo: la ley permite mover el dinero durante el año. Lo que importa es de dónde se quitó y en qué se usó.')}</div>
+</div></section>
+<section class="sec"><div class="wrap">${secH('Diez años gastando más de lo que entra','La franja naranja entre las dos líneas es lo que se pidió prestado cada año.',TAG.real)}
+ <div class="card"><div id="lineas"></div><div>${rb('ingreso_gasto_finan','2015–2025','Ingresos y gasto anuales del sector público','Series anuales de las estadísticas oportunas de Hacienda, en pesos de cada año.')}</div></div>
+ <div class="g2" style="margin-top:22px"><div class="card"><span class="lbl">Intereses contra obras · miles de millones</span><div id="lineas2"></div></div>
+  <div style="display:grid;gap:14px">${esComo('pagar cada mes más de comisión de la tarjeta que lo que le metes a arreglar la casa.')}${ojo('Son pesos de cada año, sin descontar la inflación. Una obra que no creció en pesos, en realidad alcanza para menos.')}</div></div>
+ ${sig('#/cobro','¿De dónde sale el dinero?','Sigue: Lo que se cobra')}
+</div></section>`},
+after(){
+ $$('#waffle i, .leyenda-w button').forEach(el=>{el.onmouseenter=el.onfocus=el.onclick=()=>{$$('#waffle i').forEach(i=>i.classList.toggle('hl',i.dataset.c===el.dataset.c))}});
+ const G=D.ingresos.composicion.gasto,tp=()=>{const v=+($('#tuPeso').value.replace(/\D/g,''))||0;const mx=Math.max(...G.map(x=>x.pct));
+  $('#tuParte').innerHTML=[...G].sort((a,b)=>b.v-a.v).map(g=>`<div><span>${ng(g.k)}</span><span class="t"><i style="width:${g.pct/mx*100}%;background:var(--tinta)"></i></span><b class="num">$${fmtN(v*g.pct/100)}</b></div>`).join('')};
+ $('#tuPeso').oninput=tp;$$('[data-v]').forEach(b=>b.onclick=()=>{$('#tuPeso').value=b.dataset.v;tp()});tp();
+ zoomInit();
+ $('#guiado').innerHTML=D.gasto.ramos.slice(0,6).map(r=>`<div class="card"><span class="lbl">De cada 100 pesos: ${Math.round(r.ejercido/D.gasto.suma_bruta.ejercido*100)}</span><h3 style="font-size:1.4rem">${llano(r.clave,r.nombre)}</h3><p>${queEs(r.clave)}</p><b class="cartel" style="font-size:2.4rem">${mm(r.ejercido)}</b></div>`).join('');
+ const fila=p=>{const mx=Math.max(p.aprobado,p.ejercido)*1.12,a=p.aprobado/mx*100,e=p.ejercido/mx*100,up=p.ejercido>p.aprobado;
+  return `<div><div><b>${PROG[p.clave]||p.nombre}</b><p class="lbl">${llano((p.clave.split('-')[0]),p.ramo||'')} · aprobado ${mm(p.aprobado)} → gastado ${mm(p.ejercido)}</p></div>
+  <div><div class="mancuerna"><i class="l" style="left:${Math.min(a,e)}%;width:${Math.abs(e-a)}%"></i><i class="a" style="left:${a}%"></i><i class="e ${up?'up':'dn'}" style="left:${e}%"></i></div><b style="color:${up?'var(--chile-t)':'var(--anil-t)'}">${S.veces(p.dif_pct)}</b></div></div>`};
+ const pick=(arr,ks)=>ks.map(k=>arr.find(p=>p.clave===k)).filter(Boolean);
+ $('#sobre').innerHTML=pick(D.gasto.programas_sobreejercicio,['18-P003','52-K002','50-E011','47-E001']).map(fila).join('');
+ $('#sub').innerHTML=pick([...D.gasto.programas_subejercicio,...D.gasto.bolsas_reasignadas],['9-R023','47-U013','23-N001','15-S177']).map(fila).join('');
+ lineas('#lineas',[['Lo que entró',D.ingresos.serie['Ingresos presupuestarios'],'var(--tinta)'],['Lo que se gastó',D.ingresos.serie['Gasto neto pagado'],'var(--chile)']],true);
+ lineas('#lineas2',[['Intereses de la deuda',D.ingresos.serie['Costo financiero de la deuda'],'var(--chile)'],['Obras',D.ingresos.serie['Inversión física'],'var(--anil)']],false);
+}};
+function lineas(sel,series,banda){const yrs=Object.keys(series[0][1]).filter(y=>series.every(s=>s[1][y]!=null));const W=Math.max(320,$(sel).clientWidth||640),H=Math.round(Math.min(380,Math.max(220,W*.36))),L=52,R=W<500?96:170,T=14,B=26;
+ const mx=Math.max(...series.flatMap(s=>yrs.map(y=>s[1][y])))*1.08;const x=i=>L+i*(W-L-R)/(yrs.length-1),y=v=>T+(H-T-B)*(1-v/mx);
+ const path=s=>yrs.map((yy,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(s[1][yy]).toFixed(1)).join('');
+ let g='';for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line class="eje" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v>=1000?(v/1000).toFixed(1)+' bn':Math.round(v)}</text>`}
+ yrs.forEach((yy,i)=>{if(i%2===0||i===yrs.length-1)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${yy}</text>`});
+ if(banda){const a=series[0],b=series[1];g+=`<defs><pattern id="rayas" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="var(--chile)" opacity=".55"/></pattern></defs><path d="${path(b)}${yrs.slice().reverse().map((yy,i)=>'L'+x(yrs.length-1-i).toFixed(1)+' '+y(a[1][yy]).toFixed(1)).join('')}Z" fill="url(#rayas)"/>`}
+ series.forEach(s=>{g+=`<path d="${path(s)}" fill="none" stroke="${s[2]}" stroke-width="3"/>`;const v=s[1][yrs[yrs.length-1]];g+=`<circle cx="${x(yrs.length-1)}" cy="${y(v)}" r="5" fill="${s[2]}" stroke="var(--hoja)" stroke-width="2"/><text x="${W-R+10}" y="${y(v)+4}" style="fill:var(--tinta);font-weight:700">${W<500?'':s[0]+' · '}${v>=1000?(v/1000).toFixed(2)+' bn':Math.round(v)}</text>`});
+ $(sel).innerHTML=`<svg class="ch" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${series.map(s=>s[0]).join(' y ')}, ${yrs[0]} a ${yrs[yrs.length-1]}">${g}</svg>`}
+function squarify(items,x,y,w,h){const tot=sum(items.map(d=>d.v));let it=items.map(d=>({...d,a:d.v*w*h/tot})),out=[];
+ const worst=(row,s)=>{const sm=sum(row.map(d=>d.a)),mx=Math.max(...row.map(d=>d.a)),mn=Math.min(...row.map(d=>d.a));return Math.max(s*s*mx/(sm*sm),sm*sm/(s*s*mn))};
+ while(it.length){const s=Math.min(w,h);let row=[it[0]],i=1;while(i<it.length&&worst(row.concat(it[i]),s)<=worst(row,s)){row.push(it[i]);i++}const ra=sum(row.map(d=>d.a));
+  if(w>=h){const rw=ra/h;let yy=y;row.forEach(d=>{const hh=d.a/rw;out.push({...d,x,y:yy,w:rw,h:hh});yy+=hh});x+=rw;w-=rw}else{const rh=ra/w;let xx=x;row.forEach(d=>{const ww=d.a/rh;out.push({...d,x:xx,y,w:ww,h:rh});xx+=ww});y+=rh;h-=rh}it=it.slice(i)}return out}
+let ruta=[];
+function zoomInit(){ruta=[];pintaZoom()}
+function irZ(r){ruta=r;const st=$('#stage');st.classList.remove('tunel');void st.offsetWidth;st.classList.add('tunel');setTimeout(pintaZoom,170)}
+function pintaZoom(){const m=$('#migas');if(!m)return;const parts=[{n:'México',r:[]}].concat(ruta.map((x,i)=>({n:x.n,r:ruta.slice(0,i+1)})));
+ m.innerHTML=parts.map((p,i)=>(i?'<i class="ph-bold ph-caret-right"></i>':'')+`<button data-i="${i}" ${i===parts.length-1?'aria-current="page"':''}>${p.n}</button>`).join('');$$('button',m).forEach(b=>b.onclick=()=>irZ(parts[+b.dataset.i].r));
+ const top=ruta[ruta.length-1],capa=$('#capa');
+ if(!top){const R=D.gasto.ramos.slice(0,16).map(r=>({...r,v:r.ejercido}));const H=58;capa.innerHTML='<div class="tm"></div>';
+  squarify(R,0,0,100,H).forEach(r=>{const b=document.createElement('button');const cl=r.dif_pct>5?'up':r.dif_pct<-5?'dn':'medio-tono';b.classList.add(cl);
+   Object.assign(b.style,{left:r.x+'%',top:r.y/H*100+'%',width:r.w+'%',height:r.h/H*100+'%'});
+   const chico=r.w<10||r.h<10;b.innerHTML=`<b>${llano(r.clave,r.nombre)}</b>${chico?'':`<span>${mm(r.ejercido)}<br><em>${Math.abs(r.dif_pct)<1?'como se aprobó':S.veces(r.dif_pct)}</em></span>`}`;b.title=`${llano(r.clave,r.nombre)}: ${mm(r.ejercido)}`;b.setAttribute('aria-label',`${llano(r.clave,r.nombre)}: ${mm(r.ejercido)}`);
+   b.onclick=()=>irZ([{t:'r',n:llano(r.clave,r.nombre),d:r}]);$('.tm',capa).appendChild(b)});return}
+ if(top.t==='r'){const r=top.d,mx=Math.max(r.aprobado,r.ejercido)*1.15,a=r.aprobado/mx*100,e=r.ejercido/mx*100,fed=r.clave==='28'||r.clave==='33',up=r.ejercido>r.aprobado;
+  capa.innerHTML=`<div style="padding:clamp(16px,3vw,32px);display:grid;gap:18px"><div><span class="lbl">${r.nombre}</span><h3 class="cartel bast" style="font-size:clamp(2rem,5vw,3.6rem)">${llano(r.clave,r.nombre)}</h3><p class="lede">${queEs(r.clave)}</p></div>
+  <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:end"><div class="heroN bloque-lima"><span class="lbl" style="color:#121210">Se gastó en 2025</span><b class="cartel" style="font-size:2.8rem">${mm(r.ejercido)}</b></div>
+   <div><span class="lbl">Lo que aprobaron los diputados</span><br><b class="num" style="font-size:1.3rem">${mm(r.aprobado)}</b><br><b style="color:${up?'var(--chile-t)':'var(--anil-t)'}">${S.veces(r.dif_pct)}</b></div>${rb('cuenta_publica_2025',mm(r.ejercido),r.nombre+', gastado en 2025')}</div>
+  <div><span class="lbl">○ aprobado · ● gastado</span><div class="mancuerna"><i class="l" style="left:${Math.min(a,e)}%;width:${Math.abs(e-a)}%"></i><i class="a" style="left:${a}%"></i><i class="e ${up?'up':'dn'}" style="left:${e}%"></i></div></div>
+  ${fed?`<button class="accion" id="bajaEst" style="max-width:440px">${ic('map-trifold')}<b>Ver cuánto le tocó a cada estado</b><small>Por persona · 2025</small><span class="fl ph-bold ph-arrow-right"></span></button>`:`<p class="lbl">Siguiente capa: sus programas y sus metas · en construcción</p>`}</div>`;
+  milpa(capa);if(fed)$('#bajaEst').onclick=()=>irZ(ruta.concat([{t:'e',n:'Por estado',d:r}]));return}
+ if(top.t==='e'){const r=top.d,key=r.clave==='28'?'participaciones':'aportaciones';const vals=D.estados.map(s=>({k:nk(s.estado),v:s[key]*1e9/s.poblacion,s}));const mx=Math.max(...vals.map(v=>v.v)),mn=Math.min(...vals.map(v=>v.v));
+  vals.forEach(v=>{v.t=(v.v-mn)/(mx-mn);v.osc=v.t>.7;v.label=`${v.s.estado}: $${fmtN(v.v)} por persona`});
+  capa.innerHTML=`<div style="padding:clamp(16px,3vw,32px);display:grid;gap:18px"><h3 class="cartel bast" style="font-size:clamp(2rem,5vw,3.2rem)">¿Cuánto le tocó a cada estado?</h3>
+   <div style="display:grid;grid-template-columns:minmax(0,620px) minmax(220px,1fr);gap:22px" class="gz"><div class="mosaico" id="mos"></div><div class="card" id="estDet"><span class="lbl">Toca tu estado</span><p>Más oscuro = le tocó más por persona.</p></div></div></div>`;
+  mosaico($('#mos'),vals,v=>{$('#estDet').innerHTML=`<span class="lbl">${v.s.estado}</span><b class="cartel" style="font-size:2.6rem">$${fmtN(v.v)}</b><p>por persona de ${llano(r.clave,r.nombre).toLowerCase()} en 2025.</p><a class="accion" href="#/lugar">${ic('map-pin')}<b>Ver mi estado y mi municipio</b><small>Mi lugar</small><span class="fl ph-bold ph-arrow-right"></span></a>`},v=>seq(v.t));milpa(capa)}}
+
+/* ---------- LO QUE SE COBRA ---------- */
+const NI={'ISR':'Impuesto a lo que ganas (ISR)','IVA':'Impuesto al comprar (IVA)','IEPS (sin gasolinas)':'Refrescos, alcohol, tabaco y más (IEPS)','Importación':'Impuestos a lo que entra del extranjero','Otros impuestos':'Otros impuestos','Petróleo (Pemex y derechos)':'Petróleo','IMSS, ISSSTE y CFE':'Cuotas del Seguro Social y la luz que se paga a CFE','Derechos y aprovechamientos':'Pagos por trámites, permisos y multas','Otros':'Otros'};
+P.cobro={t:'Lo que se cobra',i:'hand-coins',html:()=>{const I=D.ingresos.composicion.ingresos;const c=sat.cancelados;
+ return abre({n:'02',kick:'Lo que se cobra · de dónde sale el dinero',t:'¿Cuánto se cobra y cuánto se deja de cobrar?',frases:[
+  `De cada 100 pesos que entran, <b>${Math.round(I[0].pct+I[1].pct)} salen de dos impuestos</b>: el que se paga por lo que ganas (ISR) y el que se paga al comprar (IVA). El petróleo ya solo aporta ${Math.round(I.find(x=>x.k.startsWith('Petr')).pct)}.`,
+  `Este año <b>se cobra más lento</b>: a septiembre va ${cmpI('presupuestarios').avance_2026_pct}% de lo planeado; el año pasado iba ${cmpI('presupuestarios').avance_2025_mismo_periodo_pct}%.`,
+  `El SAT dio por perdidas deudas de impuestos por <b>${mm(c.monto_total)}</b>. Casi todo (${Math.round(c.top1pct_share)} de cada 100 pesos) era de <b>1 de cada 100 deudores</b>: los más grandes.`],
+  sello:['timbre','v',150],hl:'Entró en 2025',hn:mm(ING).replace(' billones',''),hs:'billones de pesos',rb:rb('ingreso_gasto_finan',mm(ING),'Ingresos del sector público federal, 2025')})+`
+<section class="sec"><div class="wrap">${secH('De cada 100 pesos que entran','Lo que pagamos todos, lo que deja el petróleo y lo que cobran el Seguro Social y la luz.',TAG.real)}
+ <div class="barras-h">${I.map((x,i)=>`<div><span>${NI[x.k]||x.k}</span><span class="t"><i style="width:${x.pct/I[0].pct*100}%;background:${i<2?'var(--tinta)':'var(--gris)'}"></i></span><b class="num">${Math.round(x.pct)}</b></div>`).join('')}</div>
+ <div style="margin-top:18px">${esComo('si el gobierno fuera una casa, dos de cada cuatro pesos los ponen el sueldo de todos (ISR) y lo que compramos en la tienda (IVA).')}</div>
+</div></section>
+<section class="sec"><div class="wrap">${secH('¿Cómo va este año?','A septiembre ya pasó 75% del año. La raya punteada es dónde iba el año pasado a estas alturas.',TAG.real)}
+ <div class="g3">${['isr','iva','ieps','importacion'].map(k=>{const x=cmpI(k);const nom={isr:'Impuesto a lo que ganas (ISR)',iva:'Impuesto al comprar (IVA)',ieps:'Refrescos, gasolina, alcohol (IEPS)',importacion:'Impuestos a lo importado'}[k];const atras=x.avance_2026_pct<x.avance_2025_mismo_periodo_pct;
+  return `<div class="card medidor"><span class="lbl">${nom}</span><b class="cartel" style="font-size:2.8rem">${x.avance_2026_pct}%</b><div class="barra"><i style="width:${x.avance_2026_pct}%"></i><s style="left:${x.avance_2025_mismo_periodo_pct}%"></s><u style="left:75%"></u></div><p style="font-size:.92rem">${atras?`<b style="color:var(--chile-t)">Va atrás</b> del año pasado (${x.avance_2025_mismo_periodo_pct}%).`:`<b style="color:var(--jade)">Va adelante</b> del año pasado (${x.avance_2025_mismo_periodo_pct}%).`}</p></div>`}).join('')}</div>
+</div></section>
+<section class="sec"><div class="wrap">${secH('Lo que se deja de cobrar','Entre lo que se podría cobrar y lo que de verdad entra hay un hueco. Tiene cuatro partes; una ya la medimos con los datos del SAT y tres están por conectarse.')}
+ <div class="g3">
+  <div class="card"><span class="lbl">${ic('storefront')} Trabajo y ventas sin registro ${TAG.con}</span><b class="cartel" style="font-size:2.8rem">1 de cada 2</b><p>personas trabaja sin seguro ni registro, según la encuesta de empleo del INEGI. No pagan impuestos, pero tampoco tienen seguro médico ni van a tener pensión.</p></div>
+  <div class="card"><span class="lbl">${ic('receipt')} Facturas falsas y evasión ${TAG.con}</span><b class="cartel" style="font-size:2.8rem">${fmtN(sat.efos.Definitivo)}</b><p>vendedores de facturas falsas confirmados. Lo que dejaron de pagar sus clientes se medirá con los estudios de evasión del SAT.</p><a class="btn" href="#/factureros" style="justify-self:start">Ver la historia ${ic('arrow-right')}</a></div>
+  <div class="card"><span class="lbl">${ic('tag')} Impuestos que se decidió no cobrar ${TAG.con}</span><b class="cartel" style="font-size:2.8rem">Descuentos</b><p>Tasa cero en comida y medicinas, exenciones y estímulos. Hacienda publica cada año cuánto cuestan; los vamos a conectar.</p></div>
+  <div class="card" style="border-width:3px"><span class="lbl">${ic('notebook')} Deudas que el SAT dio por perdidas ${TAG.real}</span><b class="cartel" style="font-size:2.8rem">${mm(c.monto_total)}</b><p>De ${fmtN(c.registros)} deudores. ${rb('sat_cancelados',mm(c.monto_total),'Créditos fiscales cancelados, suma de la lista del SAT')}</p></div>
+ </div>
+</div></section>
+<section class="sec"><div class="wrap">${secH('Pocos deben casi todo','Las deudas que el SAT dio por perdidas no son de la tiendita de la esquina.',TAG.real)}
+ <div class="g2"><div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+  <div><span class="lbl">De cada 100 deudores…</span><div class="waffle" style="max-width:220px;margin-top:8px">${Array.from({length:100},(_,i)=>`<i style="background:${i<1?'var(--chile)':'var(--hoja-2)'}"></i>`).join('')}</div><p style="margin-top:8px"><b>1</b> está en el grupo de los más grandes…</p></div>
+  <div><span class="lbl">…de cada 100 pesos perdidos</span><div class="waffle" style="max-width:220px;margin-top:8px">${Array.from({length:100},(_,i)=>`<i style="background:${i<Math.round(c.top1pct_share)?'var(--chile)':'var(--hoja-2)'}"></i>`).join('')}</div><p style="margin-top:8px">…y se lleva <b>${Math.round(c.top1pct_share)}</b>.</p></div></div>
+ <div style="display:grid;gap:14px">${esComo('una tanda de 100 personas en la que una sola debe casi toda la bolsa, y esa es la que ya no va a pagar.')}
+  ${ojo('«Dar por perdida» una deuda (cancelarla) no es perdonarla: el SAT deja de cobrar porque el deudor no tiene con qué o porque cobrar cuesta más que la deuda. La deuda puede volver a cobrarse si aparecen bienes.')}
+  <a class="accion" href="#/factureros">${ic('receipt')}<b>¿Quiénes eran algunos de esos deudores?</b><small>${fmtN(cruce.def_con_cancelacion)} eran vendedores de facturas falsas</small><span class="fl ph-bold ph-arrow-right"></span></a></div></div>
+ ${sig('#/factureros','La factura sin venta','Sigue: Facturas falsas')}
+</div></section>`}};
+
+/* ---------- FACTUREROS ---------- */
+P.factureros={t:'Facturas falsas',i:'receipt',html:()=>{const e=sat.efos,d=sat.efos_det;const totY=d.por_anio.map(a=>sum(a.v));const mxY=Math.max(...totY);
+ return abre({n:'03',kick:'Facturas falsas · la historia',t:'La factura sin venta y la venta sin factura',frases:[
+  `El SAT tiene una lista de <b>${fmtN(sat.efos_total)} empresas y personas</b> que vendían facturas de ventas que nunca pasaron. En <b>${fmtN(e.Definitivo)}</b> casos ya lo confirmó.`,
+  `A <b>${fmtN(cruce.def_con_cancelacion)}</b> de esos vendedores confirmados, además, el SAT les dio por perdidas deudas de impuestos por <b>${millones(cruce.def_cancelado_millones/1000)}</b>.`,
+  `Es <b>tres veces</b> lo que se quedó sin gastar en 2025 del programa de medicinas gratis para quien no tiene seguro (${millones(-med.dif)}).`],
+  sello:['goma','x',250],hl:'En la lista del SAT',hn:fmtN(sat.efos_total),hs:'vendedores de facturas falsas, señalados o confirmados',rb:rb('sat_69b',fmtN(sat.efos_total),'Registros en la lista del artículo 69-B del Código Fiscal')})+`
+<section class="sec"><div class="wrap">${secH('¿Cómo funciona el negocio?','Una factura falsa es un comprobante de una venta que nunca pasó. Sirve para pagar menos impuestos o para sacar dinero sin que se note.')}
+ <div class="pasos">
+  <div>${ic('buildings')}<h3>Una empresa quiere pagar menos</h3><p>Ganó mucho este año y no quiere pagar tanto impuesto.</p></div>
+  <div>${ic('receipt')}<h3>Compra una factura</h3><p>Le paga a un «facturero» una comisión por una factura de un servicio que nunca recibió.</p></div>
+  <div>${ic('arrow-fat-down')}<h3>En papel, gana menos</h3><p>Con esa factura parece que gastó más. Paga menos impuesto por lo que gana y además recupera IVA.</p></div>
+  <div>${ic('ghost')}<h3>El facturero desaparece</h3><p>Cierra antes de pagar sus propios impuestos. Muchas veces, el domicilio era un cuarto vacío.</p></div></div>
+ <div style="margin-top:18px">${esComo('pedir el ticket de una comida que no comiste para que la empresa te la reembolse. Solo que aquí lo paga el país entero.')}</div>
+</div></section>
+<section class="sec"><div class="wrap">${secH('Las dos caras del mismo hueco','Hay ventas de verdad que no tienen factura, y facturas que no tienen venta. Son dos cosas distintas que a veces se encuentran.')}
+ <div class="caras"><div><span class="lbl">${ic('storefront')} La venta sin factura</span><b class="cartel bast" style="font-size:clamp(2rem,4vw,3.2rem)">Hay trabajo, pero no hay papel</b><p>El plomero que cobra en efectivo, el puesto del tianguis, la costurera en su casa. El trabajo es real; no hay registro ni impuestos. Tampoco seguro ni pensión.</p><span class="tag conectar">1 de cada 2 trabajadores · INEGI · por conectar</span></div>
+  <div><span class="lbl" style="color:var(--gris)">${ic('receipt')} La factura sin venta</span><b class="cartel bast" style="font-size:clamp(2rem,4vw,3.2rem);color:var(--lima)">Hay papel, pero no hay trabajo</b><p>El facturero. La factura es real, con su timbre del SAT; la venta nunca pasó.</p><span class="tag" style="color:var(--lima)">${fmtN(e.Definitivo)} confirmados · SAT</span></div></div>
+ <div class="g2" style="margin-top:22px"><div class="card"><span class="lbl">Dónde se cruzan</span><p>Cuando una empresa formal le compra a un proveedor sin registro, no tiene factura para comprobar ese gasto. Una forma de «arreglarlo» es comprarle la factura a un facturero. Así, la economía sin papel alimenta el negocio del papel sin economía.</p></div>
+  ${ojo('Las dos existen por separado y la mayor parte de la economía sin registro no tiene nada que ver con facturas falsas. Esta es una de las formas en que se cruzan, no la única.')}</div>
+</div></section>
+<section class="sec"><div class="wrap">${secH('Así se ve la lista','Cada año el SAT señala a cientos. Primero son «señalados» y pueden defenderse; si no aclaran, quedan «confirmados».',TAG.real)}
+ <div class="g2"><div class="card"><span class="lbl">Señalados por año, según cómo terminó cada caso</span>
+  <svg class="ch" viewBox="0 0 600 240" role="img" aria-label="Señalados por año">${d.por_anio.map((a,i)=>{let y0=210;const x=30+i*47;return a.v.map((n,k)=>{const h=n/mxY*180;y0-=h;return `<rect x="${x}" y="${y0}" width="34" height="${h}" fill="${['var(--ambar)','var(--chile)','var(--jade)','var(--anil)'][k]}" stroke="var(--tinta)" stroke-width="${h>1?1:0}"/>`}).join('')+`<text x="${x+17}" y="228" text-anchor="middle">${a.k.slice(2)}</text>`}).join('')}</svg>
+  <div style="display:flex;gap:12px;flex-wrap:wrap" class="lbl"><span><i class="ph-fill ph-square" style="color:var(--chile)"></i> Confirmado</span><span><i class="ph-fill ph-square" style="color:var(--ambar)"></i> Señalado (puede defenderse)</span><span><i class="ph-fill ph-square" style="color:var(--jade)"></i> Aclaró y salió</span><span><i class="ph-fill ph-square" style="color:var(--anil)"></i> Ganó en tribunales</span></div></div>
+ <div style="display:grid;gap:14px"><div class="card"><span class="lbl">Empresas de vida corta</span><b class="cartel" style="font-size:3rem">${String(d.edad_mediana).replace('.',',')} años</b><p>era la edad típica de una empresa cuando el SAT la señaló. Muchas nacen para facturar y morir.</p></div>
+  <div class="card"><span class="lbl">Quiénes son</span><p><b>${fmtN(d.tipo.empresas)}</b> empresas y <b>${fmtN(d.tipo.personas)}</b> personas.</p>${rb('sat_69b',fmtN(sat.efos_total),'Lista 69-B: situación de cada registro')}</div></div></div>
+</div></section>
+<section class="sec"><div class="wrap">${secH('La cadena','Cómo una factura falsa termina tocando la farmacia del centro de salud. Cada eslabón está medido; la cadena entera no se puede medir peso por peso.')}
+ <div class="cadena">
+  <div class="eslabon"><div><h3>Hay trabajo y ventas sin registro</h3><p>Una de cada dos personas trabaja así. No pagan impuestos y no tienen seguro.</p></div><div class="der">${sello('fechador','a',{w:150})}</div><span class="flecha ph-bold ph-arrow-down"></span></div>
+  <div class="eslabon"><div><h3>Hay facturas sin venta</h3><p>Los vendedores de facturas falsas confirmados por el SAT.</p></div><div class="der"><span class="dato">${fmtN(e.Definitivo)}</span><br>${rb('sat_69b',fmtN(e.Definitivo),'Registros con situación «definitivo» en la lista 69-B')}</div><span class="flecha ph-bold ph-arrow-down"></span></div>
+  <div class="eslabon"><div><h3>Impuestos que no entran y deudas que se dan por perdidas</h3><p>Solo a los factureros confirmados, el SAT les dio por perdidas deudas por esta cantidad. La evasión total se medirá con los estudios del SAT.</p></div><div class="der"><span class="dato">${millones(cruce.def_cancelado_millones/1000)}</span><br>${rb('sat_cancelados',millones(cruce.def_cancelado_millones/1000),'Créditos cancelados de contribuyentes que también están como «definitivo» en la lista 69-B','Cruce por RFC entre la lista de créditos cancelados y la lista 69-B.')}</div><span class="flecha ph-bold ph-arrow-down"></span></div>
+  <div class="eslabon"><div><h3>Se gasta más de lo que entra</h3><p>En 2025 el faltante fue de esta cantidad, y se pidió prestado.</p></div><div class="der"><span class="dato">${mm(DEF)}</span><br>${rb('ingreso_gasto_finan',mm(DEF),'Gasto menos ingresos, 2025')}</div><span class="flecha ph-bold ph-arrow-down"></span></div>
+  <div class="eslabon"><div><h3>Los intereses se comen el margen</h3><p>Solo en intereses de la deuda se pagó casi lo mismo que en todas las obras del país (${mm(INVERSION)}).</p></div><div class="der"><span class="dato">${mm(INTERESES)}</span><br>${rb('ingreso_gasto_finan',mm(INTERESES),'Intereses de la deuda pagados en 2025')}</div><span class="flecha ph-bold ph-arrow-down"></span></div>
+  <div class="eslabon"><div><h3>Hay programas que se quedan cortos</h3><p>Medicinas y atención gratis para quien no tiene seguro: se aprobaron ${millones(med.aprobado)} y se gastaron ${millones(med.ejercido)}. El fondo para desastres naturales: ${millones(fonden.aprobado)} aprobados, <b>$0 gastados</b>.</p></div><div class="der"><span class="dato" style="color:var(--chile-t)">−${millones(-med.dif)}</span><br>${rb('cuenta_publica_2025',millones(-med.dif),'Programa 47-U013: aprobado menos ejercido, 2025')}</div></div>
+ </div>
+ <div class="g2" style="margin-top:24px">${ojo('Cada número de la cadena viene de un registro oficial. Lo que no se puede medir es cuántos pesos de una factura falsa le faltaron a una farmacia: el dinero público entra a una sola caja. La cadena muestra cómo se conecta, no cuánto exactamente.')}
+  ${esComo('una casa donde un hermano no aporta al gasto y además la familia le perdona lo que debía. Nadie puede decir qué peso exacto faltó para las medicinas de la abuela, pero sí que faltó.')}</div>
+</div></section>
+<section class="sec" id="buscador"><div class="wrap">${secH('¿Esta empresa vende facturas falsas?','Escribe el nombre de la empresa o su clave del SAT (el RFC, viene en cualquier factura). Buscamos en la lista completa del SAT.',TAG.real)}
+ <div class="g2"><div style="display:grid;gap:12px"><form class="buscar" id="f69" style="max-width:none"><input id="q69" placeholder="Nombre o clave: «construcciones» o «AAA0808…»" autocomplete="off"><button aria-label="Buscar">${ic('magnifying-glass')}</button></form>
+  <div class="res" id="r69"><p class="vacio">Prueba con una palabra, por ejemplo «servicios», «construcciones» o «consultores».</p></div></div>
+  <div style="display:grid;gap:14px"><div class="card"><span class="lbl">Qué significa cada etiqueta</span>
+   <p>${dymo('CONFIRMADA','x')} El SAT concluyó que sus facturas son de ventas que no pasaron.</p><p>${dymo('SEÑALADA','a')} El SAT la señaló y todavía puede defenderse.</p><p>${dymo('ACLARÓ','v')} Demostró que sus ventas eran reales y salió de la lista.</p><p>${dymo('GANÓ JUICIO','r')} Un tribunal le dio la razón.</p></div>
+   ${ojo('La lista es pública por ley. Mostramos siempre la situación exacta y su fecha, para no dañar a quien ya aclaró.')}
+   <a class="accion" href="#">${ic('list-checks')}<b>Revisar a todos mis proveedores</b><small>Pega varias claves a la vez</small><span class="fl ph-bold ph-arrow-right"></span></a></div></div>
+</div></section>`},
+after(){const st={0:['SEÑALADA','a'],1:['CONFIRMADA','x'],2:['ACLARÓ','v'],3:['GANÓ JUICIO','r']};const idx=EF.filas.map(f=>nk(f[0]+' '+f[1]));
+ const buscar=()=>{const q=nk($('#q69').value.trim());if(q.length<3){return}let out=[];for(let i=0;i<idx.length&&out.length<40;i++)if(idx[i].includes(q))out.push(EF.filas[i]);
+  $('#r69').innerHTML=out.length?out.map(f=>{const [t,c]=st[f[2]]||['—','r'];return `<div><b>${f[1]}</b>${dymo(t,c)}<span class="lbl">${f[0]} · señalada ${f[3]||'—'}${f[4]?' · confirmada '+f[4]:''}${f[6]>0?` · deuda dada por perdida: $${fmtN(f[6])} millones`:''}</span></div>`}).join('')+`<p class="vacio">${out.length===40?'Mostramos los primeros 40. Escribe más para afinar.':''}</p>`:`<p class="vacio">No aparece en la lista. Eso es buena señal, pero revisa que el nombre o la clave estén bien escritos.</p>`};
+ $('#f69').onsubmit=e=>{e.preventDefault();buscar()};$('#q69').oninput=()=>{clearTimeout(window._t);window._t=setTimeout(buscar,180)};
+ const pre=store.get('dn-q69');if(pre){$('#q69').value=pre;store.set('dn-q69','');buscar();setTimeout(()=>$('#buscador').scrollIntoView(),50)}}};
+
+/* ---------- MI LUGAR ---------- */
+P.lugar={t:'Mi lugar',i:'map-pin',html:()=>abre({n:'04',kick:'Mi lugar · tu estado, tu municipio, tu colonia',t:'¿Cuánto llegó a tu estado?',frases:[
+  'Cada estado recibe dos tipos de dinero federal: uno <b>libre</b>, que gasta como decide, y uno <b>etiquetado</b>, solo para escuelas, salud, agua y obras.',
+  'Toca tu estado para ver cuánto le tocó por persona, y baja a tu municipio para ver las obras que dicen que se hicieron.',
+  'En los municipios comparamos <b>lo que se reportó</b> con <b>lo que se ve</b>: imagen de satélite, contratos y fotos de vecinos.'],
+  sello:['huella','r',150],hl:'Dinero federal para estados',hn:mm(sum(D.estados.map(s=>s.participaciones+s.aportaciones))).replace(' billones',''),hs:'billones en 2025, libre y etiquetado',rb:rb('cuenta_publica_2025','Estados','Participaciones y aportaciones por entidad, 2025')})+`
+<section class="sec"><div class="wrap">${secH('Toca tu estado','Más oscuro = le tocó más dinero federal por persona.',TAG.real)}
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" role="group" aria-label="Qué dinero"><button class="chip" data-k="federalizado_pc" aria-pressed="true">Libre + etiquetado</button><button class="chip" data-k="participaciones" aria-pressed="false">Solo libre</button><button class="chip" data-k="aportaciones" aria-pressed="false">Solo etiquetado</button></div>
+ <div class="g2"><div class="mosaico" id="mosL"></div><div class="card" id="detL"><span class="lbl">Elige un estado</span><p>Verás cuánto le tocó, cómo se compara y qué dice el SAT de los impuestos que se dejaron de cobrar ahí.</p></div></div>
+</div></section>
+<section class="sec"><div class="wrap">${secH('Tu municipio: lo que se reportó y lo que se ve','Así se verá la ficha de cada municipio. Los municipios avisan a Hacienda cada tres meses en qué obra usaron el dinero federal, con su ubicación.',TAG.ilus)}
+ <div class="card" style="padding:0;overflow:hidden"><div class="g2" style="gap:0"><div class="grano" style="padding:clamp(18px,3vw,32px);background:var(--papel);display:grid;gap:10px"><span class="lbl">Ecatepec · Estado de México · 1.6 millones de personas</span><b class="cartel bast" style="font-size:clamp(2.4rem,5vw,4rem)">Llegaron $11,400 millones</b><p><b>$7,000 por persona.</b> Municipios de tamaño parecido recibieron $8,300.</p><div class="barras-h" style="margin-top:8px"><div><span>Dinero libre</span><span class="t"><i style="width:58%;background:var(--tinta)"></i></span><b class="num">58%</b></div><div><span>Dinero etiquetado</span><span class="t"><i style="width:30%;background:var(--lima)"></i></span><b class="num">30%</b></div><div><span>Predial y agua</span><span class="t"><i style="width:12%;background:var(--gris)"></i></span><b class="num">12%</b></div></div>${esComo('el gasto de una casa: una parte la manda el papá que trabaja fuera (la federación) y otra la junta la familia (predial y agua).')}</div>
+  <div style="padding:clamp(18px,3vw,32px)"><span class="lbl">Obras reportadas en Jardines de Morelos</span>
+   <div class="obra"><span class="ic-caja">${ic('road-horizon')}</span><div><b>Pavimentar la calle Insurgentes (1.2 km)</b><p class="lbl">$8.4 millones · dicen que está terminada</p></div>${dymo('SE VE','v')}</div>
+   <div class="obra"><span class="ic-caja">${ic('road-horizon')}</span><div><b>Pavimentar la calle Morelos Sur (0.8 km)</b><p class="lbl">$14.1 millones · el metro costó casi 3 veces más que en calles parecidas</p></div>${dymo('NO SE VE','x')}</div>
+   <div class="obra"><span class="ic-caja">${ic('books')}</span><div><b>Arreglar la biblioteca pública</b><p class="lbl">$2.2 millones · dicen que va a la mitad</p></div>${dymo('SIN REVISAR','r')}</div>
+   <div class="obra"><span class="ic-caja">${ic('drop')}</span><div><b>Red de agua potable, colonia Ejidal</b><p class="lbl">$5 millones · tres vecinos dicen que no llega el agua</p></div>${dymo('EN DUDA','a')}</div></div></div>
+  <div style="border-top:2px solid var(--tinta);padding:clamp(18px,3vw,32px);display:grid;gap:16px"><b>Morelos Sur: antes y después, desde el satélite</b>
+   <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:center" class="gsat"><div class="sat" id="satA"><div class="calle"></div><span>MARZO 2026</span></div><div class="sat" id="satB"><div class="calle"></div><span>OCTUBRE 2026</span></div><div>${sello('triangulo','a',{w:150})}</div></div>
+   <p>En la foto de octubre la calle se ve igual que en marzo. <b>Eso no prueba nada por sí solo</b>: puede ser otra calle con el mismo nombre o un error en la ubicación. Por eso queda <b>en revisión</b> hasta que alguien lo compruebe.</p>
+   <div class="g3">${accion('file-text','Pedir el expediente de esta obra','La solicitud ya va escrita · 2 min')}${accion('camera','Mandar una foto de la calle','Con fecha y lugar, sin caras')}${accion('bell-simple','Avísame si hay obras nuevas aquí','Por correo, una vez al mes')}</div></div></div>
+ ${sig('#/lupa','Lo que no cuadra','Sigue: la lupa')}
+</div></section>`,
+after(){const sat2={};sat.cancelados.por_estado.forEach(x=>sat2[nk(x.k)]=x);let key='federalizado_pc';
+ const pinta=()=>{const val=s=>key==='federalizado_pc'?s.federalizado_pc:s[key]*1e9/s.poblacion;const vals=D.estados.map(s=>({k:nk(s.estado),v:val(s),s}));const mx=Math.max(...vals.map(v=>v.v)),mn=Math.min(...vals.map(v=>v.v));
+  vals.forEach(v=>{v.t=(v.v-mn)/(mx-mn);v.osc=v.t>.7});const orden=[...vals].sort((a,b)=>b.v-a.v);
+  mosaico($('#mosL'),vals,v=>{const c=sat2[v.k];const pos=orden.indexOf(v)+1;store.set('dn-lugar',v.s.estado);
+   $('#detL').innerHTML=`<span class="lbl">${v.s.estado} · ${(v.s.poblacion/1e6).toFixed(1)} millones de personas</span><b class="cartel" style="font-size:3rem">$${fmtN(v.v)}</b><p>por persona. Es el lugar <b>${pos} de 32</b>.</p>
+    <div class="barras-h"><div><span>Dinero libre</span><span class="t"><i style="width:${v.s.participaciones/(v.s.participaciones+v.s.aportaciones)*100}%;background:var(--tinta)"></i></span><b class="num">${mm(v.s.participaciones)}</b></div><div><span>Dinero etiquetado</span><span class="t"><i style="width:${v.s.aportaciones/(v.s.participaciones+v.s.aportaciones)*100}%;background:var(--lima)"></i></span><b class="num">${mm(v.s.aportaciones)}</b></div></div>
+    ${c?`<p style="font-size:.92rem">${ic('notebook')} Deudas de impuestos que el SAT dio por perdidas en este estado: <b>${mm(c.monto)}</b> de ${fmtN(c.n)} deudores. ${rb('sat_cancelados',mm(c.monto),'Créditos cancelados con domicilio en '+v.s.estado)}</p>`:''}
+    <a class="accion" href="#/lugar">${ic('map-pin')}<b>Ver mis municipios</b><small>Siguiente capa · abajo</small><span class="fl ph-bold ph-arrow-down"></span></a>`},v=>seq(v.t))};
+ $$('[data-k]').forEach(b=>b.onclick=()=>{key=b.dataset.k;$$('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));pinta()});pinta();
+ const casas=el=>{for(let i=0;i<14;i++){const d=document.createElement('i');d.className='casa';Object.assign(d.style,{left:(i%7)*14+2+'%',top:(i<7?10:66)+((i*37)%8)+'%',width:'10%',height:'20%'});el.appendChild(d)}};casas($('#satA'));casas($('#satB'))}};
+
+/* ---------- LUPA ---------- */
+P.lupa={t:'Lo que no cuadra',i:'eye',html:()=>{const cap=D.gasto.capitulos.find(c=>c.clave==='6000');const hac=D.gasto.ramos.find(r=>r.clave==='6'),ene=D.gasto.ramos.find(r=>r.clave==='18');
+ return abre({n:'05',kick:'Lo que no cuadra · la lupa',t:'Lo que no cuadra',frases:[
+  `En obra pública se gastó <b>${Math.round(cap.dif_pct)}% más</b> de lo aprobado: ${mm(cap.ejercido)} contra ${mm(cap.aprobado)}.`,
+  `Hacienda gastó <b>${(1+hac.dif_pct/100).toFixed(1).replace('.',',')} veces</b> lo aprobado; Energía, <b>${(1+ene.dif_pct/100).toFixed(1).replace('.',',')} veces</b>. El fondo para desastres: <b>$0</b> de ${millones(fonden.aprobado)}.`,
+  'Aquí marcamos lo que no cuadra con un método público. <b>No acusamos</b>: señalamos lo que merece una pregunta y te damos las posibles explicaciones.'],
+  sello:['triangulo','x',190],hl:'Obra pública 2025',hn:pct(cap.dif_pct),hs:'más de lo que aprobaron los diputados',rb:rb('cuenta_publica_2025',pct(cap.dif_pct),'Capítulo 6000 (obra pública): ejercido contra aprobado, 2025')})+`
+<section class="sec"><div class="wrap">${secH('Las señales que revisamos','Cada municipio, programa o empresa recibe una calificación de 0 a 100. Cada señal se ve por separado: nunca un número sin su porqué.')}
+ <div class="g3">
+  <div class="card"><span class="ic-caja">${ic('ruler')}</span><h3>Se pagó mucho más que en otros lados</h3><p>Pavimentar un metro aquí costó $2,900; en calles parecidas, $1,000.</p></div>
+  <div class="card"><span class="ic-caja">${ic('receipt')}</span><h3>Le pagaron a empresas señaladas</h3><p>El contratista está en la lista de vendedores de facturas falsas.</p></div>
+  <div class="card"><span class="ic-caja">${ic('hand-pointing')}</span><h3>Contrato a dedo</h3><p>Sin concurso, o con un concurso de un solo competidor.</p></div>
+  <div class="card"><span class="ic-caja">${ic('baby')}</span><h3>Empresa recién nacida</h3><p>La empresa se creó pocos meses antes de ganar el contrato.</p></div>
+  <div class="card"><span class="ic-caja">${ic('magnifying-glass')}</span><h3>La Auditoría preguntó y nadie explicó</h3><p>La Auditoría Superior, que revisa las cuentas del gobierno, cuestionó el gasto y no le aclararon.</p></div>
+  <div class="card"><span class="ic-caja">${ic('eye-slash')}</span><h3>La obra no se ve</h3><p>Dicen que está terminada, pero en el satélite o en las fotos de vecinos no aparece.</p></div></div>
+</div></section>
+<section class="sec"><div class="wrap">${secH('El mapa de lo que no cuadra','Así se verá cuando conectemos contratos, auditorías y obras. Toca un estado.',TAG.ilus)}
+ <div class="g2"><div><div class="mosaico" id="calor"></div><p class="lbl" style="margin-top:10px">Papel = en orden · naranja = merece una pregunta</p></div><div class="card" id="detC"></div></div>
+ <div style="margin-top:18px">${ojo('Una calificación alta no es una acusación. Hay explicaciones inocentes: terreno difícil, materiales más caros, un contrato de varios años anotado en uno solo, o un error de captura. Siempre las mostramos.')}</div>
+ ${sig('#/ventanilla','Trámites y pensiones','Sigue: la ventanilla')}
+</div></section>`},
+after(){const r=s=>{const x=Math.sin(s*9301+49297)*233280;return x-Math.floor(x)};const vals=Object.keys(POS).map((k,i)=>({k,v:Math.round(12+r(i+3)*82)}));
+ const heat=v=>v.v<40?`color-mix(in srgb,var(--ambar) ${v.v*1.4}%,var(--hoja-2))`:`color-mix(in srgb,var(--chile) ${(v.v-40)*1.6}%,var(--ambar))`;
+ const det=v=>{const nom=Object.keys(AB).find(k=>k===v.k);$('#detC').innerHTML=`<span class="lbl">${nom.replace(/\b\w/g,c=>c.toUpperCase())} · calificación</span><div style="display:flex;align-items:baseline;gap:10px"><b class="cartel" style="font-size:4rem">${v.v}</b><span class="lbl">de 100</span></div>
+  <div class="barras-h">${[['Se pagó mucho más que en otros lados','ruler'],['Le pagaron a empresas señaladas','receipt'],['La Auditoría preguntó y nadie explicó','magnifying-glass'],['Obras que no se ven','eye-slash']].map(([t],j)=>{const w=Math.round(r(v.v+j)*100);return `<div><span>${t}</span><span class="t"><i style="width:${w}%;background:var(--chile)"></i></span><b class="num">${Math.round(w/10)}</b></div>`}).join('')}</div>
+  <a class="accion" href="#">${ic('list-magnifying-glass')}<b>Ver las obras que más pesan</b><small>Ordenadas de mayor a menor</small><span class="fl ph-bold ph-arrow-right"></span></a>`};
+ mosaico($('#calor'),vals,det,heat);det(vals.reduce((a,b)=>a.v>b.v?a:b))}};
+
+/* ---------- VENTANILLA ---------- */
+P.ventanilla={t:'Trámites',i:'wallet',html:()=>abre({n:'06',kick:'Trámites y pensiones · la ventanilla',t:'Tu pensión, tus trámites, sin vueltas',frases:[
+  'Te decimos <b>cuándo te pagan</b>, <b>cuánto</b> y <b>qué hacer</b> si no llega. Revisado contra el aviso oficial, con su fecha.',
+  'Antes de ir a una oficina, ve <b>qué papeles llevar</b>, cuánto cuesta y cuánto tarda. El trámite se hace en el sitio oficial; aquí llegas preparado.',
+  '¿Te llegó un mensaje raro? Lo revisamos en el Diario Oficial y te decimos si es cierto, falso o a medias.'],
+  sello:['matasellos','v',260],hl:'Trámites más buscados',hn:'10',hs:'explicados paso a paso'})+`
+<section class="sec"><div class="wrap">${secH('Así lo ve Doña Lupita','En letra grande, una cosa a la vez, con audio y con aviso de fraude.',TAG.ilus)}
+ <div class="g2" style="align-items:start"><div class="tel"><div class="scr">
+  <div style="display:flex;justify-content:space-between;align-items:center"><b class="cartel bast" style="font-size:28px">Dineros</b><span class="lbl">Letra grande</span></div>
+  <h3>Tu próximo pago de pensión</h3>
+  <div class="fecha"><span class="lbl" style="color:#ECE8DE">Apellido con M</span><b class="cartel">Jueves 8</b><span>de enero</span></div>
+  <p>No tienes que ir a ningún lado. Llega a tu <b>Tarjeta del Bienestar</b>.</p>
+  <div class="aviso">${ic('shield-warning')}<span>Nadie te va a llamar para pedir tus datos. Si te llaman, <b>es fraude</b>.</span></div>
+  <button class="big prim">${ic('speaker-high')}Escuchar</button><button class="big">${ic('question')}¿Qué hago si no me llegó?</button><button class="big">${ic('bell-simple')}Avísame del próximo pago</button>
+ </div></div>
+ <div style="display:grid;gap:18px"><div class="card"><span class="lbl">«¿Es cierto que…?»</span><p style="font-style:italic;font-size:1.1rem">«Dicen en la fila del banco que le van a quitar la pensión a quien tenga otra del Seguro Social.»</p>
+  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${sello('goma','x',{w:200})}<p>No hay nada publicado en el Diario Oficial que diga eso. Las reglas vigentes permiten recibir las dos.</p></div><a class="btn" href="#" style="justify-self:start">${ic('file-text')}Ver el documento</a></div>
+  <div class="card"><span class="lbl">Los 10 trámites más buscados ${TAG.ilus}</span><div class="g3" style="grid-template-columns:1fr 1fr;gap:8px">
+   ${[['identification-card','Tu CURP'],['baby','Acta de nacimiento'],['file-text','Constancia del SAT'],['calendar-dots','Semanas en el Seguro'],['wallet','Pensión del Bienestar'],['house-line','Crédito Infonavit'],['airplane-tilt','Cita de pasaporte'],['steering-wheel','Licencia de manejo'],['receipt','Declaración anual'],['identification-badge','Credencial del INE']].map(([i,t])=>`<a class="chip" href="#" style="justify-content:flex-start;min-height:48px;text-transform:none;font-family:var(--f);font-size:.92rem;letter-spacing:0">${ic(i)}${t}</a>`).join('')}</div></div></div></div>
+</div></section>
+<section class="sec"><div class="wrap">${secH('Ficha de trámite: tus semanas en el Seguro','Así se ve cada trámite: qué es, para qué te sirve, qué llevar y dónde se hace.',TAG.ilus)}
+ <div class="g2"><div class="card"><span class="lbl">Qué es</span><p>Es la cuenta de cuántas semanas has trabajado con seguro. Con 1,000 semanas o más puedes pedir tu pensión del Seguro Social.</p>
+  ${esComo('las estampitas de la tarjeta del café: cada semana trabajada con patrón es una estampita.')}
+  <span class="lbl">Lo que necesitas</span><ol style="margin:0;padding-left:20px;display:grid;gap:6px"><li>Tu CURP</li><li>Tu número de Seguro Social (viene en tu recibo de nómina)</li><li>Un correo electrónico</li></ol>
+  <div style="display:flex;gap:14px;flex-wrap:wrap"><span class="tag real">gratis</span><span class="tag real">5 minutos</span><span class="tag real">en línea</span></div>
+  <a class="btn prim" href="#" style="justify-self:start">Ir al sitio oficial del Seguro Social ${ic('arrow-up-right')}</a><p class="lbl">Vas a un sitio del gobierno. Ahí sí te pueden pedir datos.</p></div>
+ <div style="display:grid;gap:14px;justify-items:center">${sello('ponchado','v',{w:300})}<p class="lbl">Cada paso que completas se poncha, como el boleto del camión</p></div></div>
+ ${sig('#/palabras','Las palabras difíciles','Sigue: el diccionario')}
+</div></section>`};
+
+/* ---------- LO QUE VIENE (2027) ---------- */
+P.viene={t:'Lo que viene',i:'calendar-dots',menu:false,html:()=>{const R=D.ppef.ramos.filter(r=>r.pef_2026>5);const up=[...R].sort((a,b)=>b.cambio-a.cambio).slice(0,6),dn=[...R].sort((a,b)=>a.cambio-b.cambio).slice(0,6);
+ const fila=r=>`<div><span>${llano(r.clave,r.nombre)}</span><span class="t"><i style="width:${Math.min(100,Math.abs(r.cambio_pct))}%;background:${r.cambio>0?'var(--chile)':'var(--anil)'}"></i></span><b class="num">${pct(r.cambio_pct)}</b></div>`;
+ return abre({n:'07',kick:'Lo que viene · el presupuesto 2027',t:'¿Qué quiere gastar el gobierno en 2027?',frases:[`El gobierno propone gastar <b>${mm(D.ppef.total_2027)}</b>, ${pct((D.ppef.total_2027/D.ppef.total_2026-1)*100)} más que en 2026.`,`Lo que más sube: <b>${llano(up[0].clave,up[0].nombre)}</b> (${pct(up[0].cambio_pct)}).`,`Lo que más baja: <b>${llano(dn[0].clave,dn[0].nombre)}</b> (${pct(dn[0].cambio_pct)}).`],sello:['fechador','r',220],hl:'Propuesta 2027',hn:mm(D.ppef.total_2027).replace(' billones',''),hs:'billones de pesos',rb:rb('ppef_2027',mm(D.ppef.total_2027),'Proyecto de Presupuesto de Egresos 2027, total')})+`
+<section class="sec"><div class="wrap">${secH('Lo que sube y lo que baja','Contra lo que se aprobó para 2026, en pesos de cada año.',TAG.real)}<div class="g2"><div><h3 style="margin-bottom:10px">${ic('arrow-fat-up')} Sube</h3><div class="barras-h">${up.map(fila).join('')}</div></div><div><h3 style="margin-bottom:10px">${ic('arrow-fat-down')} Baja</h3><div class="barras-h">${dn.map(fila).join('')}</div></div></div></div></section>`}};
+
+/* ---------- PALABRAS ---------- */
+const PAL=[['Déficit','Se gastó más de lo que entró en el año.','Ganas $10,000 al mes, gastas $11,500 y lo demás lo pones con la tarjeta.'],['Deuda pública','Todo lo que debe el gobierno, sumando todos los años.','El saldo total de la tarjeta, no solo lo de este mes.'],['Intereses de la deuda','Lo que se paga solo por deber.','La comisión del banco: pagas y no te llevas nada.'],['Se aprobó y no se gastó','El nombre técnico es «subejercicio».','Te dieron $100 para el súper y regresaste con $30.'],['Se gastó más de lo aprobado','El nombre técnico es «sobreejercicio».','Ibas a gastar $100 en la fiesta y gastaste $290.'],['Dinero libre para estados','El nombre técnico es «participaciones» (Ramo 28).','El gasto que le das a tu hijo: él decide en qué.'],['Dinero etiquetado para estados','El nombre técnico es «aportaciones» (Ramo 33).','El dinero «para los útiles»: solo sirve para eso.'],['Factura falsa','Comprobante de una venta que nunca pasó.','El ticket de una comida que no comiste, para que te la reembolsen.'],['Deuda dada por perdida','El SAT deja de cobrarla porque el deudor no tiene con qué o porque cobrar cuesta más. Técnico: «crédito fiscal cancelado».','El préstamo al compadre que tachas de la libreta.'],['Trabajo sin registro','Trabajar sin seguro ni registro en el SAT. Técnico: «informalidad».','El puesto de la esquina: vende, pero no tendrá pensión.'],['Impuestos que se decidió no cobrar','Descuentos de impuestos para ciertos productos o grupos. Técnico: «gasto fiscal».','Un descuento en la tienda: nadie lo paga, pero la tienda deja de recibirlo.'],['Contrato a dedo','Contrato dado sin concurso. Técnico: «adjudicación directa».','Darle la obra al primo sin pedir otros presupuestos.'],['Impuesto a lo que ganas (ISR)','Impuesto sobre la renta: lo que te quitan de la nómina o pagas por tus ganancias.','La parte de tu sueldo que se queda en la caja común.'],['Impuesto al comprar (IVA)','Impuesto al valor agregado: 16 de cada 116 pesos de casi todo lo que compras.','En un refresco de $23, unos $3 son de IVA.'],['Pesos de cada año','Cifras sin descontar la inflación. Técnico: «pesos corrientes».','$100 de 2015 alcanzaban para más que $100 de hoy.']];
+P.palabras={t:'Palabras',i:'book-open-text',html:()=>abre({n:'08',kick:'Las palabras difíciles, en claro',t:'Diccionario',frases:['Cada palabra con lo que significa y un ejemplo de la vida diaria.','Si una palabra no está, escríbela y la agregamos.'],hl:'Palabras',hn:String(PAL.length),hs:'y contando'})+`
+<section class="sec"><div class="wrap"><form class="buscar" onsubmit="return false" style="margin-bottom:22px"><input id="qPal" placeholder="Una palabra: déficit, factura, IVA"><button aria-label="Buscar">${ic('magnifying-glass')}</button></form><div class="g3" id="pal"></div></div></section>`,
+after(){const p=()=>{const q=nk($('#qPal').value);$('#pal').innerHTML=PAL.filter(x=>nk(x.join(' ')).includes(q)).map(x=>`<div class="card"><h3 style="font-size:1.3rem">${x[0]}</h3><p>${x[1]}</p>${esComo(x[2])}</div>`).join('')};$('#qPal').oninput=p;p()}};
+
+/* ================= RUTEO ================= */
+const MENU=['dinero','cobro','factureros','lugar','lupa','ventanilla','palabras'];
+$('#menu').innerHTML=MENU.map(k=>`<a href="#/${k}" data-r="${k}">${ic(P[k].i)}${P[k].t}</a>`).join('');
+$('#abajo').innerHTML=['inicio','dinero','lugar','ventanilla'].map(k=>`<a href="#/${k}" data-r="${k}">${ic(P[k].i)}${P[k].t}</a>`).join('')+`<a href="#" id="mas">${ic('dots-three-outline')}Más</a>`;
+$('#masMenu').innerHTML=['cobro','factureros','lupa','viene','palabras'].map(k=>`<a class="accion" href="#/${k}">${ic(P[k].i)}<b>${P[k].t}</b><small></small><span class="fl ph-bold ph-arrow-right"></span></a>`).join('');
+$('#mas').onclick=e=>{e.preventDefault();$('#masMenu').classList.toggle('abierto')};
+function ruta_(){const k=(location.hash.match(/#\/(\w+)/)||[])[1]||'inicio';const p=P[k]||P.inicio;$('#masMenu').classList.remove('abierto');
+ $('#app').innerHTML=`<div class="pg">${p.html()}</div>`;p.after&&p.after();milpa($('#app'));
+ $$('[data-r]').forEach(a=>a.dataset.r===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title='Dineros · '+p.t;window.scrollTo(0,0)}
+window.addEventListener('hashchange',ruta_); ruta_(); milpa(document.querySelector('header'));
+})();
+</script>
+</body>
+</html>

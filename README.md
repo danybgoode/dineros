@@ -18,7 +18,8 @@ Solo usa la biblioteca estándar de Python y `curl`. Los archivos crudos (~650 M
 - `pipeline/`: descarga, procesamiento y armado del sitio
 - `site_src/`: páginas, estilos y JavaScript (sin dependencias)
 - `site/`: sitio generado que se publica en Cloudflare Pages
-- `docs/ESTRATEGIA.md`: estrategia del proyecto
+- `docs/`: visión, personas, sistema de diseño, voz y experiencia (v3); `docs/diseno/index.html` es la maqueta interactiva; `docs/historia/` guarda la estrategia v1 y el rediseño v2
+- `Roadmap/`: el tracker del proyecto (tablero en `Roadmap/00-ideas/BUILD-ORDER.md`)
 - `legacy/prototipo/`: primer prototipo (Ventanilla Abierta: asistente, DOF y lista 69-B)
 
 ## Principios
